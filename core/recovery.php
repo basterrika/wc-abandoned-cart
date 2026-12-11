@@ -96,7 +96,7 @@ function wc_ac_cleanup_cart_snapshots(): void {
         $order_id = absint($order_id);
 
         foreach ([1, 2] as $step) {
-            if (function_exists('as_has_scheduled_action') && as_has_scheduled_action(WC_AC_SEND_EMAIL_HOOK, ['order_id' => $order_id, 'step' => $step], WC_AC_ACTION_GROUP)) {
+            if (as_has_scheduled_action(WC_AC_SEND_EMAIL_HOOK, ['order_id' => $order_id, 'step' => $step], WC_AC_ACTION_GROUP)) {
                 continue 2;
             }
         }

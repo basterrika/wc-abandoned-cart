@@ -56,10 +56,6 @@ function wc_ac_handle_order_cancelled($order_id, WC_Order $order): void {
     $order->update_meta_data(WC_AC_META_ABANDONED_AT, wc_ac_now());
     $order->save();
 
-    if (!function_exists('as_schedule_single_action')) {
-        return;
-    }
-
     as_schedule_single_action(
         time() + (wc_ac_get_recovery_email_delay_minutes() * MINUTE_IN_SECONDS),
         WC_AC_SEND_EMAIL_HOOK,
@@ -222,7 +218,7 @@ function wc_ac_send_recovery_email($order_id, $step = 1): void {
         $retry_delays_minutes = [5, 15];
         $delay_min = $retry_delays_minutes[$attempts - 1] ?? null;
 
-        if ($delay_min !== null && function_exists('as_schedule_single_action')) {
+        if ($delay_min !== null) {
             as_schedule_single_action(
                 time() + ($delay_min * MINUTE_IN_SECONDS),
                 WC_AC_SEND_EMAIL_HOOK,
@@ -250,7 +246,7 @@ function wc_ac_send_recovery_email($order_id, $step = 1): void {
  * sequential: hold stock -> cancel -> delay 1 -> email 1 -> delay 2 -> email 2.
  */
 function wc_ac_maybe_schedule_next_step(int $order_id, ?int $next_step): void {
-    if ($next_step === null || !function_exists('as_schedule_single_action')) {
+    if ($next_step === null) {
         return;
     }
 

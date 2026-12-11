@@ -11,5 +11,5 @@ register_deactivation_hook(WC_AC_FILE, static function() {
         return;
     }
 
-    as_unschedule_all_actions(WC_AC_SEND_EMAIL_HOOK, null, WC_AC_ACTION_GROUP);
+    as_unschedule_all_actions('', [], WC_AC_ACTION_GROUP);
 });

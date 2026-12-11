@@ -15,5 +15,6 @@ parameters:
         - phpstan-bootstrap.php
     scanFiles:
         - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php
         - vendor/php-stubs/wordpress-globals/wordpress-globals.php
     tmpDir: .phpstan/cache
