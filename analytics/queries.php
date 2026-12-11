@@ -316,7 +316,7 @@ function wc_ac_get_analytics_excluded_order_statuses(): array {
                         return 'wc-trash';
                     }
 
-                    return strpos($status, 'wc-') === 0 ? $status : 'wc-' . $status;
+                    return str_starts_with($status, 'wc-') ? $status : 'wc-' . $status;
                 },
                 array_merge(['auto-draft', 'trash'], $excluded_statuses)
             )
@@ -339,7 +339,7 @@ function wc_ac_sql_gmt_to_local_date(string $column): string {
     if ($mode === null) {
         $tz_string = wp_timezone_string();
 
-        if ($tz_string !== '' && !preg_match('/^[+-]/', $tz_string) && strpos($tz_string, 'UTC') !== 0) {
+        if ($tz_string !== '' && !preg_match('/^[+-]/', $tz_string) && !str_starts_with($tz_string, 'UTC')) {
             global $wpdb;
 
             $test = $wpdb->get_var(
